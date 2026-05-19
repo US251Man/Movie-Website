@@ -1,0 +1,215 @@
+<!-- Button -->
+<button id="openVideoPopup" class="movie-list-item-button-one">
+  Watch Trailer
+</button>
+
+<!-- Video Popup -->
+<div id="videoPopup" class="video-popup">
+  <div class="video-popup-content">
+    <span id="closeVideoPopup" class="close-video">&times;</span>
+
+    <div class="video-wrapper">
+      <iframe
+        src="vid/video.mp4"
+        title="Video Player"
+        frameborder="0"
+        allowfullscreen
+      >
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<style>
+  body {
+    padding: 30px 20px;
+  }
+  /* Button */
+  .movie-list-item-button-one {
+    padding: 12px 24px;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  .movie-list-item-button-one:hover {
+    background: #b20710;
+  }
+
+  /* =========================
+   VIDEO POPUP
+========================= */
+
+  .video-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999999999;
+
+    background: rgba(0, 0, 0, 0.95);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    backdrop-filter: blur(5px);
+  }
+
+  /* PERFECT RESPONSIVE SIZE */
+  .video-popup-content {
+    position: relative;
+
+    width: 50%;
+    max-width: 800px;
+
+    max-height: 50vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* RESPONSIVE VIDEO FRAME */
+  .video-wrapper {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    background: black;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+  }
+
+  /* VIDEO / IFRAME */
+  .video-wrapper iframe,
+  .video-wrapper video {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    inset: 0;
+
+    border: none;
+  }
+
+  /* CLOSE BUTTON */
+  .close-video {
+    position: absolute;
+
+    top: -50px;
+    right: 0;
+
+    font-size: 42px;
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    z-index: 1000000000;
+  }
+
+  .close-video:hover {
+    transform: scale(1.2);
+    color: #e50914;
+  }
+
+  /* BUTTON */
+  .movie-list-item-button-one {
+    padding: 12px 24px;
+
+    background: #e50914;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    transition: 0.3s ease;
+  }
+
+  .movie-list-item-button-one:hover {
+    background: #b20710;
+    transform: scale(1.05);
+  }
+
+  /* TABLET */
+  @media (max-width: 992px) {
+    .video-popup-content {
+      width: 95%;
+    }
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .video-popup {
+      padding: 10px;
+    }
+
+    .video-popup-content {
+      width: 100%;
+    }
+
+    .video-wrapper {
+      border-radius: 12px;
+    }
+
+    .close-video {
+      top: -40px;
+      font-size: 32px;
+    }
+
+    .movie-list-item-button-one {
+      width: 100%;
+      font-size: 14px;
+      padding: 10px 15px;
+    }
+  }
+
+  /* SMALL MOBILE */
+  @media (max-width: 480px) {
+    .close-video {
+      top: -35px;
+      font-size: 28px;
+    }
+
+    .video-wrapper {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>
+
+<script>
+  const openBtn = document.getElementById("openVideoPopup");
+  const popup = document.getElementById("videoPopup");
+  const closeBtn = document.getElementById("closeVideoPopup");
+
+  openBtn.addEventListener("click", () => {
+    popup.style.display = "flex";
+  });
+
+  closeBtn.addEventListener("click", () => {
+    popup.style.display = "none";
+  });
+
+  /* Close when clicking outside */
+  window.addEventListener("click", (e) => {
+    if (e.target === popup) {
+      popup.style.display = "none";
+    }
+  });
+</script>
